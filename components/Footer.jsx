@@ -22,6 +22,11 @@ const contactInfo = [
         href: 'tel:+91-9140073153',
     },
     {
+        icon: Phone,
+        text: '+91 91980 02532',
+        href: 'tel:+91 91980 02532',
+    },
+    {
         icon: Mail,
         text: 'rbearthingcompany@gmail.com',
         href: 'mailto:rbearthingcompany@gmail.com',
@@ -31,6 +36,7 @@ const contactInfo = [
         text: 'Ludhiana, Punjab, India',
         href: 'https://maps.google.com/?q=RB+Earthing+Company+Ludhiana',
     },
+
 ]
 
 export default function Footer() {

@@ -1,42 +1,12 @@
 import ContactForm from "@/components/ContactForm";
-import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
+import LocationsSection from "@/components/LocationsSection";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = {
     title: "Contact Us | RB Earthing Pvt. Ltd.",
     description:
         "Get in touch with RB Earthing for earthing electrodes, chemical earthing, and lightning protection solutions. Request a free quote today.",
 };
-
-const contactInfo = [
-    {
-        icon: Phone,
-        label: "Phone",
-        value: "+919140073153",
-        href: "tel:+919140073153",
-        color: "from-blue-500 to-cyan-400",
-    },
-    {
-        icon: Mail,
-        label: "Email",
-        value: "rbearthingcompany@gmail.com",
-        href: "mailto:rbearthingcompany@gmail.com",
-        color: "from-violet-500 to-purple-400",
-    },
-    {
-        icon: MapPin,
-        label: "Address",
-        value: "RB Earthing Company, Ludhiana, Punjab, India",
-        href: "https://maps.google.com/?q=RB+Earthing+Company+Ludhiana",
-        color: "from-emerald-500 to-teal-400",
-    },
-    {
-        icon: Clock,
-        label: "Business Hours",
-        value: "Mon – Sat: 9:00 AM – 6:00 PM",
-        href: null,
-        color: "from-amber-500 to-orange-400",
-    },
-];
 
 export default function ContactPage() {
     return (
@@ -86,57 +56,16 @@ export default function ContactPage() {
                 </div> */}
             </section>
 
-            {/* ───── Contact Info Cards ───── */}
-            <section className="relative z-10 mx-auto -mt-2 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {contactInfo.map((item) => {
-                        const Icon = item.icon;
-                        const Wrapper = item.href ? "a" : "div";
-                        const wrapperProps = item.href
-                            ? {
-                                href: item.href,
-                                target:
-                                    item.href.startsWith("http")
-                                        ? "_blank"
-                                        : undefined,
-                                rel: item.href.startsWith("http")
-                                    ? "noopener noreferrer"
-                                    : undefined,
-                            }
-                            : {};
-
-                        return (
-                            <Wrapper
-                                key={item.label}
-                                {...wrapperProps}
-                                className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                            >
-                                {/* Gradient accent bar */}
-                                <div
-                                    className={`absolute left-0 top-0 h-1 w-full bg-gradient-to-r ${item.color}`}
-                                />
-                                <div
-                                    className={`mb-3 inline-flex rounded-xl bg-gradient-to-br ${item.color} p-3 text-white shadow-md`}
-                                >
-                                    <Icon className="h-5 w-5" />
-                                </div>
-                                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                    {item.label}
-                                </p>
-                                <p className="mt-1 text-sm font-medium text-slate-700 transition-colors group-hover:text-slate-900">
-                                    {item.value}
-                                </p>
-                            </Wrapper>
-                        );
-                    })}
-                </div>
+            {/* ───── Office Locations + Map ───── */}
+            <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-24">
+                <LocationsSection />
             </section>
 
-            {/* ───── Form + Map Two-Column Section ───── */}
+            {/* ───── Form + Extra Info ───── */}
             <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-                <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+                <div className="grid gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
                     {/* Left Column – Contact Form */}
-                    <div>
+                    <div className="lg:col-span-7">
                         <div className="mb-8">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-200/60 bg-blue-50/80 text-blue-500 text-xs sm:text-sm font-medium mb-4">
                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
@@ -157,31 +86,8 @@ export default function ContactPage() {
                         </div>
                     </div>
 
-                    {/* Right Column – Map + Extra Info */}
-                    <div className="flex flex-col gap-8">
-                        {/* Google Maps Embed */}
-                        <div className="overflow-hidden rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/50">
-                            <div className="bg-gradient-to-r from-[#003a6b] to-[#00264d] px-6 py-4">
-                                <div className="flex items-center gap-2">
-                                    <MapPin className="h-5 w-5 text-cyan-300" />
-                                    <h3 className="text-lg font-semibold text-white">
-                                        Our Location
-                                    </h3>
-                                </div>
-                            </div>
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3423.6227319486443!2d75.87027957619819!3d30.897213277663795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a837e721e76e1%3A0xfb3a05538dc5548d!2sRB%20Earthing%20Company!5e0!3m2!1sen!2sin!4v1792170926439!5m2!1sen!2sin"
-                                width="100%"
-                                height="350"
-                                style={{ border: 0 }}
-                                allowFullScreen=""
-                                loading="lazy"
-                                referrerPolicy="strict-origin-when-cross-origin"
-                                title="RB Earthing Company Location"
-                                className="w-full"
-                            />
-                        </div>
-
+                    {/* Right Column – Extra Info */}
+                    <div className="flex flex-col gap-8 lg:col-span-5 lg:pt-30">
                         {/* Why Choose Us */}
                         <div className="rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-6 shadow-lg shadow-slate-200/50 sm:p-8">
                             <h3 className="mb-5 text-xl font-bold text-slate-900">
